@@ -116,6 +116,26 @@ def cmd_log(a):
             txt += f" = {1000 * dpe / nat:.1f} meV/atom over {dtp:.0f} ps ({dpe / dtp:.3f} eV/ps)"
         print(txt)
         print("   (a converged block drifts by about the size of its own fluctuations; a steady downward slope means the system is still relaxing)")
+        if len(last) >= 40:
+            # block-averaged linear fits of the potential energy: slope +- standard error for the whole block, 2nd half, last quarter
+            def pe_slope(sl, nb=10):
+                xs = last[sl, c["Step"]] * a.dt_fs / 1000.0
+                ys = last[sl, c["PotEng"]]
+                n = len(xs) // nb * nb
+                X, Y = xs[:n].reshape(nb, -1).mean(1), ys[:n].reshape(nb, -1).mean(1)
+                co, cov = np.polyfit(X, Y, 1, cov=True)
+                return co[0], float(np.sqrt(cov[0, 0]))
+            q4 = len(last) // 4
+            print("   potential-energy slope (block-averaged fit, eV/ps):")
+            for name, sl in (("whole block", slice(None)), ("second half", slice(len(last) // 2, None)), ("last quarter", slice(len(last) - q4, None))):
+                sp, se = pe_slope(sl)
+                per = f" = {1000 * sp / nat * 100:+.1f} meV/atom per 100 ps" if nat else ""
+                print(f"     {name:<13}{sp:+.4f} +- {se:.4f}{per}")
+            sp, se = pe_slope(slice(len(last) - q4, None))
+            if abs(sp) < 2 * se:
+                print("   VERDICT (energy): the slope over the last quarter is consistent with zero - no significant drift.")
+            else:
+                print(f"   VERDICT (energy): still drifting over the last quarter ({sp:+.4f} +- {se:.4f} eV/ps). Not equilibrated: keep running.")
     print(f"wrote {a.out}_thermo.png")
     print("NVT: total energy is NOT conserved (thermostat). Judge stability by T staying at the target, PE "
           "plateauing after equilibration and no spikes.")

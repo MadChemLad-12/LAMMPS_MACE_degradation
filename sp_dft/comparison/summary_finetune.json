@@ -1,0 +1,36 @@
+{
+  "model": "../mace_V11_active_learning.model",
+  "eval_xyz": "comparison/eval_finetune.xyz",
+  "n_frames": 11,
+  "is_foundation": false,
+  "aligned": false,
+  "shift": {
+    "mode": "none"
+  },
+  "energy": {
+    "mae": 1.6289702266838255,
+    "rmse": 1.7918833018950544,
+    "r2": 0.6087508724976035,
+    "units": "meV/atom (MAE, RMSE)",
+    "threshold_rmse": 10.0,
+    "pass": true
+  },
+  "forces": {
+    "mae": 83.10468726506726,
+    "rmse": 134.43982643916118,
+    "r2": 0.9763713479808802,
+    "units": "meV/A (MAE, RMSE)",
+    "threshold_rmse": 50.0,
+    "pass": false
+  },
+  "atomization_energy": null,
+  "usable": false,
+  "by_system_type": {
+    "C445H220F114O149Pt55S6": {
+      "n": 11,
+      "energy_bias_mev_per_atom": -1.6190272868047115,
+      "energy_rmse_mev_per_atom": 1.7918833018950546,
+      "force_rmse_mev": 134.4398264391612
+    }
+  }
+}

@@ -1,0 +1,550 @@
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-11-26 16:25:01.962
+ ***** ** ***  *** **   PROGRAM STARTED ON                            ku-tcc-ws2
+ **    ****   ******    PROGRAM STARTED BY                                h.jack
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3301193
+  **** **  *******  **  PROGRAM STARTED IN /home/h.jack/MACE_train/LAMMPS_MACE_d
+                                           egradation/sp_dft
+
+ CP2K| version string:                                       CP2K version 2024.2
+ CP2K| source code revision number:                                      8222f9c
+ CP2K| cp2kflags: omp libint fftw3 libxc xsmm                                   
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2024-08-07 05:02:37
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Data directory path    /home/h.jack/miniconda3/envs/mace_env/share/cp2k/d
+ CP2K| Input file name                                                  cp2k.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name            /home/h.jack/MACE_train/mace_active_lear
+ GLOBAL| Potential file name            /home/h.jack/MACE_train/mace_active_lear
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                       cp2k
+ GLOBAL| Run type                                                   ENERGY_FORCE
+ GLOBAL| FFT library                                                       FFTW3
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| FFTs using library dependent lengths                                  F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of threads for this process                                   16
+ GLOBAL| This output is from process                                           0
+ GLOBAL| Stack size for threads created by OpenMP (OMP_STACKSIZE)        default
+ GLOBAL| CPU model name           AMD Ryzen Threadripper 3970X 32-Core Processor
+ GLOBAL| CPUID                                                              1002
+ GLOBAL| Compiled for CPUID                                                    0
+
+ *** HINT in environment.F:921 :: The compiler target flags (generic) used ***
+ *** to build this binary cannot exploit all extensions of this CPU model  ***
+ *** (x86_avx2). Consider compiler target flags as part of FCFLAGS and     ***
+ *** CFLAGS (ARCH file).                                                   ***
+
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            131834684     131834684     131834684     131834684
+ MEMORY| MemFree              59356324      59356324      59356324      59356324
+ MEMORY| Buffers                    40            40            40            40
+ MEMORY| Cached               58614440      58614440      58614440      58614440
+ MEMORY| Slab                  1717492       1717492       1717492       1717492
+ MEMORY| SReclaimable          1035424       1035424       1035424       1035424
+ MEMORY| MemLikelyFree       119006228     119006228     119006228     119006228
+
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2024)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   6
+                             - Atoms:                                        989
+                             - Shell sets:                                   989
+                             - Shells:                                      4670
+                             - Primitive Cartesian functions:               4994
+                             - Cartesian basis functions:                  12801
+                             - Spherical basis functions:                  11812
+
+  Maximum angular momentum of- Orbital basis functions:                        3
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      5
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-06
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        added MOs                                        70    0
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        Smear method:                                FERMI_DIRAC
+                        Electronic temperature [K]:                       1000.0
+                        Electronic temperature [a.u.]:                  3.17E-03
+                        Accuracy threshold:                             1.00E-10
+                        --------------------------------------------------------
+                        No outer SCF
+
+ *** WARNING in pw_env_methods.F:738 :: The selected periodicities in the ***
+ *** sections &CELL and &POISSON do not match                             ***
+
+
+ *** WARNING in pw_env_methods.F:738 :: The selected periodicities in the ***
+ *** sections &CELL and &POISSON do not match                             ***
+
+
+ Number of electrons:                                                       4718
+ Number of occupied orbitals:                                               2359
+ Number of molecular orbitals:                                              2429
+
+ Number of orbital functions:                                              11812
+ Number of independent orbital functions:                                  11812
+
+ Extrapolation method: initial_guess
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-11-26 16:34:53.174
+ ***** ** ***  *** **   PROGRAM STARTED ON                            ku-tcc-ws2
+ **    ****   ******    PROGRAM STARTED BY                                h.jack
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3324530
+  **** **  *******  **  PROGRAM STARTED IN /home/h.jack/MACE_train/LAMMPS_MACE_d
+                                           egradation/sp_dft
+
+ CP2K| version string:                                       CP2K version 2024.2
+ CP2K| source code revision number:                                      8222f9c
+ CP2K| cp2kflags: omp libint fftw3 libxc xsmm                                   
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2024-08-07 05:02:37
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Data directory path    /home/h.jack/miniconda3/envs/mace_env/share/cp2k/d
+ CP2K| Input file name                                                  cp2k.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name            /home/h.jack/MACE_train/mace_active_lear
+ GLOBAL| Potential file name            /home/h.jack/MACE_train/mace_active_lear
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                       cp2k
+ GLOBAL| Run type                                                   ENERGY_FORCE
+ GLOBAL| FFT library                                                       FFTW3
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| FFTs using library dependent lengths                                  F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of threads for this process                                   16
+ GLOBAL| This output is from process                                           0
+ GLOBAL| Stack size for threads created by OpenMP (OMP_STACKSIZE)        default
+ GLOBAL| CPU model name           AMD Ryzen Threadripper 3970X 32-Core Processor
+ GLOBAL| CPUID                                                              1002
+ GLOBAL| Compiled for CPUID                                                    0
+
+ *** HINT in environment.F:921 :: The compiler target flags (generic) used ***
+ *** to build this binary cannot exploit all extensions of this CPU model  ***
+ *** (x86_avx2). Consider compiler target flags as part of FCFLAGS and     ***
+ *** CFLAGS (ARCH file).                                                   ***
+
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            131834684     131834684     131834684     131834684
+ MEMORY| MemFree              59470884      59470884      59470884      59470884
+ MEMORY| Buffers                    32            32            32            32
+ MEMORY| Cached               58556732      58556732      58556732      58556732
+ MEMORY| Slab                  1697572       1697572       1697572       1697572
+ MEMORY| SReclaimable          1035288       1035288       1035288       1035288
+ MEMORY| MemLikelyFree       119062936     119062936     119062936     119062936
+
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2024)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   6
+                             - Atoms:                                        989
+                             - Shell sets:                                   989
+                             - Shells:                                      4670
+                             - Primitive Cartesian functions:               4994
+                             - Cartesian basis functions:                  12801
+                             - Spherical basis functions:                  11812
+
+  Maximum angular momentum of- Orbital basis functions:                        3
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      5
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-06
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        added MOs                                        70    0
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        Smear method:                                FERMI_DIRAC
+                        Electronic temperature [K]:                       1000.0
+                        Electronic temperature [a.u.]:                  3.17E-03
+                        Accuracy threshold:                             1.00E-10
+                        --------------------------------------------------------
+                        No outer SCF
+
+ *** WARNING in pw_env_methods.F:738 :: The selected periodicities in the ***
+ *** sections &CELL and &POISSON do not match                             ***
+
+
+ *** WARNING in pw_env_methods.F:738 :: The selected periodicities in the ***
+ *** sections &CELL and &POISSON do not match                             ***
+
+
+ Number of electrons:                                                       4718
+ Number of occupied orbitals:                                               2359
+ Number of molecular orbitals:                                              2429
+
+ Number of orbital functions:                                              11812
+ Number of independent orbital functions:                                  11812
+
+ Extrapolation method: initial_guess
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+     1 NoMix/Diag. 0.10E+00 1196.3     1.03003504    -14466.5451746866 -1.45E+04
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+     2 Broy./Diag. 0.10E+00 1159.2     0.18973496    -14114.4036058631  3.52E+02
+     3 Broy./Diag. 0.10E+00 1158.3     0.85437687    -14283.4648315761 -1.69E+02
+     4 Broy./Diag. 0.10E+00 1230.7     0.47714359    -14456.3358734563 -1.73E+02
+     5 Broy./Diag. 0.10E+00 1148.7     0.23879965    -14480.4553453222 -2.41E+01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+     6 Broy./Diag. 0.10E+00 1190.6     0.10088372    -14515.3231239759 -3.49E+01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+     7 Broy./Diag. 0.10E+00 1218.7     0.12845321    -14516.9215062411 -1.60E+00
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+     8 Broy./Diag. 0.10E+00 1178.0     0.11178035    -14507.4520163146  9.47E+00
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+     9 Broy./Diag. 0.10E+00 1128.5     0.03474271    -14491.6516045872  1.58E+01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    10 Broy./Diag. 0.10E+00 1147.3     0.01843180    -14489.0509569062  2.60E+00
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    11 Broy./Diag. 0.10E+00 1146.0     0.01097077    -14488.5539245812  4.97E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    12 Broy./Diag. 0.10E+00 1140.1     0.00924890    -14489.1832230419 -6.29E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    13 Broy./Diag. 0.10E+00 1126.8     0.00655790    -14490.0535341466 -8.70E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    14 Broy./Diag. 0.10E+00 1186.1     0.00272308    -14490.1028665885 -4.93E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    15 Broy./Diag. 0.10E+00 1136.0     0.00393240    -14489.4717628185  6.31E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    16 Broy./Diag. 0.10E+00 1149.4     0.00182511    -14488.6525073659  8.19E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    17 Broy./Diag. 0.10E+00 1148.8     0.00238646    -14488.2042682491  4.48E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    18 Broy./Diag. 0.10E+00 1135.8     0.00167827    -14488.0882061258  1.16E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    19 Broy./Diag. 0.10E+00 1160.9     0.00201295    -14488.2229233050 -1.35E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    20 Broy./Diag. 0.10E+00 1158.4     0.00099371    -14488.4976788713 -2.75E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    21 Broy./Diag. 0.10E+00 1179.2     0.00188936    -14488.7371790142 -2.40E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    22 Broy./Diag. 0.10E+00 1160.8     0.00075835    -14488.8320814017 -9.49E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    23 Broy./Diag. 0.10E+00 1113.7     0.00126580    -14488.7076772008  1.24E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    24 Broy./Diag. 0.10E+00 1158.3     0.00046252    -14488.5300785652  1.78E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    25 Broy./Diag. 0.10E+00 1159.2     0.00084865    -14488.4119383444  1.18E-01
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    26 Broy./Diag. 0.10E+00 1126.6     0.00047719    -14488.3299710654  8.20E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    27 Broy./Diag. 0.10E+00 1161.6     0.00059940    -14488.2953044971  3.47E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    28 Broy./Diag. 0.10E+00 1171.7     0.00040708    -14488.3244606884 -2.92E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    29 Broy./Diag. 0.10E+00 1159.2     0.00036828    -14488.4013527064 -7.69E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    30 Broy./Diag. 0.10E+00 1155.6     0.00032676    -14488.4699579951 -6.86E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    31 Broy./Diag. 0.10E+00 1187.1     0.00032485    -14488.4891249768 -1.92E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    32 Broy./Diag. 0.10E+00 1163.7     0.00032266    -14488.4660558374  2.31E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    33 Broy./Diag. 0.10E+00 1154.1     0.00028092    -14488.4294296278  3.66E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    34 Broy./Diag. 0.10E+00 1195.5     0.00027331    -14488.3892764758  4.02E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    35 Broy./Diag. 0.10E+00 1172.9     0.00023514    -14488.3544820697  3.48E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    36 Broy./Diag. 0.10E+00 1170.0     0.00020882    -14488.3399332725  1.45E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    37 Broy./Diag. 0.10E+00 1134.6     0.00018160    -14488.3494470958 -9.51E-03
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    38 Broy./Diag. 0.10E+00 1148.5     0.00016783    -14488.3689823654 -1.95E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    39 Broy./Diag. 0.10E+00 1151.1     0.00015333    -14488.3844151944 -1.54E-02
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    40 Broy./Diag. 0.10E+00 1165.8     0.00015286    -14488.3933082126 -8.89E-03
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    41 Broy./Diag. 0.10E+00 1168.5     0.00011628    -14488.3955781866 -2.27E-03
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    42 Broy./Diag. 0.10E+00 1146.3     0.00012669    -14488.3915547808  4.02E-03
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    43 Broy./Diag. 0.10E+00 1142.8     0.00009290    -14488.3843385002  7.22E-03
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    44 Broy./Diag. 0.10E+00 1135.2     0.00009800    -14488.3790724242  5.27E-03
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    45 Broy./Diag. 0.10E+00 1130.8     0.00008198    -14488.3772406879  1.83E-03
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    46 Broy./Diag. 0.10E+00 1114.4     0.00009535    -14488.3768084918  4.32E-04
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    47 Broy./Diag. 0.10E+00 1134.9     0.00007291    -14488.3754473306  1.36E-03
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    48 Broy./Diag. 0.10E+00 1110.5     0.00007334    -14488.3737345220  1.71E-03
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    49 Broy./Diag. 0.10E+00 1170.2     0.00005193    -14488.3726142075  1.12E-03
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    50 Broy./Diag. 0.10E+00 1115.0     0.00005701    -14488.3716552773  9.59E-04
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    51 Broy./Diag. 0.10E+00 1132.3     0.00004549    -14488.3713179396  3.37E-04
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    52 Broy./Diag. 0.10E+00 1135.5     0.00005719    -14488.3719205535 -6.03E-04
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    53 Broy./Diag. 0.10E+00 1155.0     0.00004061    -14488.3745792878 -2.66E-03
+
+ *** WARNING in qs_mo_occupation.F:592 :: Fermi-Dirac smearing includes ***
+ *** the last MO => Add more MOs for proper smearing.                   ***
+
+    54 Broy./Diag. 0.10E+00 1174.3     0.00004485    -14488.3774892293 -2.91E-03

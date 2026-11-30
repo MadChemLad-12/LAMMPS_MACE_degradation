@@ -4,8 +4,8 @@
     POTENTIAL_FILE_NAME /home/h.jack/MACE_train/mace_active_learning/data/GTH_POTENTIALS
     &MGRID
       CUTOFF 500
-      REL_CUTOFF 40
-      NGRIDS 4
+      REL_CUTOFF 50
+      NGRIDS 5
     &END MGRID
     &QS
       METHOD GPW
@@ -14,16 +14,16 @@
     &SCF
       SCF_GUESS ATOMIC
       EPS_SCF 1.0E-6
-      ADDED_MOS 70
+      ADDED_MOS 470
       &SMEAR ON
         METHOD FERMI_DIRAC
-        ELECTRONIC_TEMPERATURE [K] 1000
+        ELECTRONIC_TEMPERATURE [K] 800
       &END SMEAR
       &MIXING
         METHOD BROYDEN_MIXING
         ALPHA 0.1
         BETA 1.0
-        NBROYDEN 4
+        NBROYDEN 8
       &END MIXING
       &DIAGONALIZATION
         ALGORITHM STANDARD
