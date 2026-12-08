@@ -23,10 +23,10 @@ variable temp        index 353.0
 variable tstart      index 100.0
 variable seed        index 48291
 variable dt          index 0.0005            # ps
-variable nmin        index 5000              # minimiser max iterations (0 = skip)
+variable nmin        index 2000              # minimiser max iterations (0 = skip)
 variable nheat       index 20000             # steps of the temperature ramp (0 = skip)
 variable neq         index 200000            # steps of NVT equilibration (0 = skip)
-variable nprod       index 4000000           # steps of production (0 = skip)
+variable nprod       index 100000           # steps of production (0 = skip)
 variable ndump       index 500               # frames: multiple of the PLUMED COLVAR stride (100)
 variable extxyz      index 0                 # 1 = also write ${tag}.extxyz with LAMMPS' own dump extxyz
 variable userestart  index 0                 # 1 = continue from a restart file instead of read_data

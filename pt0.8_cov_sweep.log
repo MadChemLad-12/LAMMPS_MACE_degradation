@@ -1,0 +1,55 @@
+[13:53:30] LAMMPS: /home/h.jack/lammps_mace_plumed/bin/lmp | KOKKOS=yes ML-IAP=yes PYTHON=yes PLUMED=yes COLVARS=yes
+[13:53:30] outputs: /home/h.jack/MACE_train/LAMMPS_MACE_degradation/pipeline_runs/pt019_sweep_unbiased
+[13:53:30] building structures: sizes=0.8 coverages=0.25,0.375,0.5 sites=mixed seeds=426 heads=pt,graphene
+Parameters are: {'wulff_energies', 'wulff_surfaces', 'ads_zmin', 'np_shape', 'layers', 'adsorbate', 'water_floor', 'head_zmax', 'head_mode', 'oct_family', 'ads_site', 'nafion_xyz', 'head_shell', 'facet_down', 'nafion_density', 'layer_spacing', 'n_nafion', 'ads_c_min', 'water_above', 'np_gap', 'seed', 'target', 'np_rotate_z', 'specorder', 'z_base', 'outdir', 'graphene_cells', 'np_sizes_nm', 'number', 'ads_probe', 'ads_oo_min', 'vac', 'ads_contact', 'embedded', 'ads_strict', 'a_pt', 'ads_pt_clear', 'water_fill', 'embed_depth', 'coverage', 'margin', 'embed_cutoff', 'view', 'ads_seed', 'tol', 'run_packmol'}
+output: /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep
+
+=== cov0.250_mixed_s426_pt
+   adsorbates: 2 x O on 6 exposed Pt = 0.333 ML (asked 0.25); sites {'ontop': 2}; closest Pt 2.05 A, closest C 4.66 A
+ 0.80    19   0.82   1.06    19   2.04   22.1x 21.3     797   contacts<1.5A: 0   [Octahedron(L=3,c=0)]
+Files written to /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/cov0.250_mixed_s426_pt/octahedron_019pt_O0.333ML_s426/data.lammps 
+    and /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/cov0.250_mixed_s426_pt/octahedron_019pt_O0.333ML_s426/liquid.xyz 
+
+
+=== cov0.250_mixed_s426_graphene
+   adsorbates: 2 x O on 6 exposed Pt = 0.333 ML (asked 0.25); sites {'ontop': 2}; closest Pt 2.05 A, closest C 4.66 A
+ 0.80    19   0.82   1.06    19   2.04   22.1x 21.3     797   contacts<1.5A: 0   [Octahedron(L=3,c=0)]
+Files written to /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/cov0.250_mixed_s426_graphene/octahedron_019pt_O0.333ML_s426/data.lammps 
+    and /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/cov0.250_mixed_s426_graphene/octahedron_019pt_O0.333ML_s426/liquid.xyz 
+
+
+=== cov0.375_mixed_s426_pt
+   adsorbates: 2 x O on 6 exposed Pt = 0.333 ML (asked 0.375); sites {'ontop': 2}; closest Pt 2.05 A, closest C 4.66 A
+ 0.80    19   0.82   1.06    19   2.04   22.1x 21.3     797   contacts<1.5A: 0   [Octahedron(L=3,c=0)]
+Files written to /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/cov0.375_mixed_s426_pt/octahedron_019pt_O0.333ML_s426/data.lammps 
+    and /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/cov0.375_mixed_s426_pt/octahedron_019pt_O0.333ML_s426/liquid.xyz 
+
+
+=== cov0.375_mixed_s426_graphene
+   adsorbates: 2 x O on 6 exposed Pt = 0.333 ML (asked 0.375); sites {'ontop': 2}; closest Pt 2.05 A, closest C 4.66 A
+ 0.80    19   0.82   1.06    19   2.04   22.1x 21.3     797   contacts<1.5A: 0   [Octahedron(L=3,c=0)]
+Files written to /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/cov0.375_mixed_s426_graphene/octahedron_019pt_O0.333ML_s426/data.lammps 
+    and /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/cov0.375_mixed_s426_graphene/octahedron_019pt_O0.333ML_s426/liquid.xyz 
+
+
+=== cov0.500_mixed_s426_pt
+   adsorbates: 3 x O on 6 exposed Pt = 0.500 ML (asked 0.5); sites {'ontop': 2, 'fcc': 1}; closest Pt 2.05 A, closest C 3.41 A
+ 0.80    19   0.82   1.06    19   2.04   22.1x 21.3     798   contacts<1.5A: 0   [Octahedron(L=3,c=0)]
+Files written to /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/cov0.500_mixed_s426_pt/octahedron_019pt_O0.500ML_s426/data.lammps 
+    and /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/cov0.500_mixed_s426_pt/octahedron_019pt_O0.500ML_s426/liquid.xyz 
+
+
+=== cov0.500_mixed_s426_graphene
+   adsorbates: 3 x O on 6 exposed Pt = 0.500 ML (asked 0.5); sites {'ontop': 2, 'fcc': 1}; closest Pt 2.05 A, closest C 3.41 A
+ 0.80    19   0.82   1.06    19   2.04   22.1x 21.3     798   contacts<1.5A: 0   [Octahedron(L=3,c=0)]
+Files written to /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/cov0.500_mixed_s426_graphene/octahedron_019pt_O0.500ML_s426/data.lammps 
+    and /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/cov0.500_mixed_s426_graphene/octahedron_019pt_O0.500ML_s426/liquid.xyz 
+
+
+6 structures built now; manifest: /home/h.jack/MACE_train/LAMMPS_MACE_degradation/structure_gen/pt019_sweep/manifest.txt
+[13:54:25] 6 structures to test
+[13:54:25] running 6 systems on GPU(s): 0 1  (dry-run=0, equivalence=first, pilot=1)
+[13:54:25] pretest: model load + 1 MD step on octahedron_019pt_O0.333ML_s426
+[13:54:39] pretest ok
+[13:54:39] >> cov0.250_mixed_s426_graphene/octahedron_019pt_O0.333ML_s426  (gpu 0)
+[13:54:39] >> cov0.250_mixed_s426_pt/octahedron_019pt_O0.333ML_s426  (gpu 1)

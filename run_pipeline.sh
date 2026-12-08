@@ -33,8 +33,8 @@ STRUCT_DIR="${STRUCT_DIR:-$ROOT/structure_gen}" # Directory containing the struc
 ANALYSIS_DIR="${ANALYSIS_DIR:-$ROOT/analysis}" # Directory containing post-run analysis and log-parsing scripts
 LMP_DIR="${LMP_DIR:-$ROOT/lammps/ptgr_naf}" # Directory containing LAMMPS input templates, pair files, and PLUMED setups
 LMP_INPUT="${LMP_INPUT:-$LMP_DIR/ptgr_naf.lmp}" # Main LAMMPS input script path for Pt/graphene/Nafion/water MD simulations
-MODEL_ASE="${MODEL_ASE:-$ROOT/mace_V11_active_learning.model}" # MACE model file used on the Python/ASE side (e.g., for parity/equivalence checking)
-MODEL_LMP="${MODEL_LMP:-$ROOT/mace_V11_active_learning.model-mliap_lammps.pt}" # MACE ML-IAP unified TorchScript model file passed to LAMMPS pair_style mliap unified
+MODEL_ASE="${MODEL_ASE:-$ROOT/mace_V12_active_learning_noswa.model}" # MACE model file used on the Python/ASE side (e.g., for parity/equivalence checking)
+MODEL_LMP="${MODEL_LMP:-$ROOT/mace_V12_active_learning_noswa.model-mliap_lammps.pt}" # MACE ML-IAP unified TorchScript model file passed to LAMMPS pair_style mliap unified
 HEAD="${HEAD:-}" # Optional model head name if using a multi-head MACE checkpoint (empty = default/single-head)
 # --- structures ---
 # Notes for building
@@ -42,31 +42,31 @@ HEAD="${HEAD:-}" # Optional model head name if using a multi-head MACE checkpoin
 # This way you can better control the solvent volume and number of Nafions in a given point
 #
 #
-SIZES="${SIZES:-0.8,1.2}"  # Target Pt nanoparticle diameters in nanometers (volume-equivalent)
-COVERAGES="${COVERAGES:-0.0,0.25,0.375,0.5,0.75}"  # Oxygen adsorbate coverages in monolayers (ML) per exposed Pt surface atom; 0.0 = bare Pt
+SIZES="${SIZES:-0.8}"  # Target Pt nanoparticle diameters in nanometers (volume-equivalent) 
+COVERAGES="${COVERAGES:-0.25,0.375,0.5}"  # Oxygen adsorbate coverages in monolayers (ML) per exposed Pt surface atom; 0.0 = bare Pt
 SITES="${SITES:-mixed}"  # Adsorption site placement mode for oxygen adsorbates on the Pt nanoparticle
 # fcc|hcp|hollow|4fold|bridge|ontop|mixed
 SEEDS="${SEEDS:-426}" 
 HEADS="${HEADS:-pt,graphene}"   # Nafion head modes: graphene,pt,free (empty = Config default)
 SETS="${SETS:-}"       # extra Config overrides, space separated: "n_nafion=2 margin=7.0"
-STRUCT_OUT="${STRUCT_OUT:-$STRUCT_DIR/structures_sweep}"
+STRUCT_OUT="${STRUCT_OUT:-$STRUCT_DIR/pt019_sweep}"
 # --- LAMMPS ---
 LMP="${LMP:-lmp -k on g 1 -sf kk -pk kokkos newton on neigh half}"   # check against your build's ML-IAP/Kokkos docs
-GPUS="${GPUS:-1}"                                  # space-separated GPU ids; systems run in parallel, one per GPU
+GPUS="${GPUS:-0 1}"                                  # space-separated GPU ids; systems run in parallel, one per GPU
 DEVICE="${DEVICE:-cuda}"
 # Shortened minimization max iterations (200), heating ramp steps (500), and NVT equilibration steps (1000)
-NMIN="${NMIN:-2000}"; NHEAT="${NHEAT:-5000}"; NEQ="${NEQ:-10000}"
+NMIN="${NMIN:-2000}"; NHEAT="${NHEAT:-20000}"; NEQ="${NEQ:-200000}"
 # Trajectory/thermo dump interval in MD steps (200) and timestep in picoseconds (0.0005 ps = 0.5 fs)
-NDUMP="${NDUMP:-200}"; DT="${DT:-0.0005}"          # DT in ps; must match -var dt in LAMMPS $LMP_INPUT
+NDUMP="${NDUMP:-500}"; DT="${DT:-0.0005}"          # DT in ps; must match -var dt in LAMMPS $LMP_INPUT
 # Controls ASE-vs-LAMMPS energy/force equivalence checking ("first" runs once on the first system)
 EQUIV="${EQUIV:-first}"    # first | all | none  (ASE-vs-LAMMPS check)
 EXTXYZ="${EXTXYZ:-0}"     # 0 if your LAMMPS has no `dump extxyz` (converted afterwards)
 # pilot
 # Enables pilot mode (1 = active) with a short 500-step production test and target site classes
-PILOT="${PILOT:-1}"; PILOT_STEPS="${PILOT_STEPS:-5000}"; PILOT_SITES="${PILOT_SITES:-vertex edge facet perimeter}"
+PILOT="${PILOT:-1}"; PILOT_STEPS="${PILOT_STEPS:-100000}"; PILOT_SITES="${PILOT_SITES:-vertex edge facet perimeter}"
 ONLY="${ONLY:-}"   # regex: only test systems whose path matches, e.g. "octahedron_019pt|_pt/"
 DRY_RUN="${DRY_RUN:-0}"; SKIP_BUILD="${SKIP_BUILD:-0}"  # Dry-run flag (0 = execute runs) and SKIP_BUILD=1 to reuse existing structures_sweep instead of rebuilding
-OUT="${OUT:-$ROOT/pipeline_runs/$(date +%Y%m%d_%H%M%S)}"
+OUT="${OUT:-$ROOT/pipeline_runs/pt019_sweep_unbiased}"  # Output directory for all runs and logs
 # -------------------------------------------------------------------------------
 
 usage() { sed -n '2,19p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0; }
@@ -239,24 +239,45 @@ PY
   [ -f md.extxyz ] || { [ -f md.lammpstrj ] && "$PYTHON" "$ANALYSIS_DIR/analyze_run.py" convert md.lammpstrj --out md.extxyz > convert.log 2>&1; }
 
   # 2c. analysis
-  "$PYTHON" "$ANALYSIS_DIR/analyze_run.py" log md.log --nprod 4000000 --out md > analyze_log.txt 2>&1
+  "$PYTHON" "$ANALYSIS_DIR/analyze_run.py" log md.log --nprod 4000000 --dt-fs 0.5 --out md > analyze_log.txt 2>&1 \
+      || note="${note}log_analysis_failed;"
   "$PYTHON" "$ANALYSIS_DIR/analyze_run.py" traj md.extxyz --out md --dt "$DT" > analyze_traj.txt 2>&1 \
       || note="${note}traj_analysis_failed;"
+  "$PYTHON" "$ANALYSIS_DIR/analyze_run.py" bonds md.extxyz --out md > analyze_bonds.txt 2>&1 \
+      || note="${note}bonds_analysis_failed;"
+
+  # Optional summary of key degradation/stability flags into a quick per-run note
+  if [ -f analyze_traj.txt ]; then
+    grep -E "^(water per sulfonate group|FLAGS:)" analyze_traj.txt > traj_flags.txt 2>/dev/null || true
+    grep -q "Nafion bonds other than O-H broken" analyze_traj.txt && note="${note}nafion_damage;"
+    grep -q "Pt atom(s) with no Pt neighbour" analyze_traj.txt && note="${note}pt_detached_md;"
+  fi
+
   local pilot=""
 
   # 2d. optional unbiased PLUMED pilot from the equilibrated restart
   if [ "$PILOT" = 1 ]; then
     pilot="FAILED"
+    local skip_ps
+    skip_ps="$("$PYTHON" -c "print(min(2.0, 0.2 * int('${PILOT_STEPS}') * float('${DT}')))")"
     for site in $PILOT_SITES; do
       if "$PYTHON" "$STRUCT_DIR/prep_plumed.py" md_equil.data --site "$site" --mode unbiased --outdir pilot \
-           --stride 20 > prep.log 2>&1; then
+           --stride 100 > prep.log 2>&1; then
         ( cd pilot && $LMP -in "$LMP_INPUT" -log pilot.log -screen pilot.screen \
             -var data "$data" -var model "$MODEL_LMP" -var pairfile "$PAIRFILE" -var tag pilot \
             -var userestart 1 -var restartfile ../md_equil.restart -var nmin 0 -var nheat 0 -var neq 0 \
             -var nprod "$PILOT_STEPS" -var plumed plumed.dat -var useplumed 1 -var ndump "$NDUMP" \
             -var extxyz "$EXTXYZ" $EXTRA_VARS > pilot.stdout 2>&1 ) \
           && [ -s pilot/COLVAR ] && {
-            "$PYTHON" "$ANALYSIS_DIR/analyze_run.py" colvar pilot/COLVAR --out pilot/pilot > pilot/analyze_colvar.txt 2>&1
+            "$PYTHON" "$ANALYSIS_DIR/analyze_run.py" colvar pilot/COLVAR --skip-ps "$skip_ps" \
+                --out pilot/pilot > pilot/analyze_colvar.txt 2>&1
+            grep -oE -- "--sigma [0-9.,]+" pilot/analyze_colvar.txt | tail -1 > pilot/suggested_sigma.txt || true
+            if [ -f pilot/pilot.extxyz ] || [ -f pilot/pilot.lammpstrj ]; then
+              local ptraj="pilot/pilot.extxyz"
+              [ -f "$ptraj" ] || { "$PYTHON" "$ANALYSIS_DIR/analyze_run.py" convert pilot/pilot.lammpstrj --out "$ptraj" >/dev/null 2>&1 || true; }
+              [ -f "$ptraj" ] && "$PYTHON" "$ANALYSIS_DIR/analyze_run.py" merge "$ptraj" pilot/COLVAR \
+                  --out pilot/pilot_cv.extxyz --dt "$DT" --colvar-stride 100 > pilot/merge.log 2>&1 || true
+            fi
             pilot="ok($site)"; break; }
       fi
     done

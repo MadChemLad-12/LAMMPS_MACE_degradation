@@ -609,7 +609,7 @@ def main():
     p.add_argument("traj")
     p.add_argument("--out", default="run")
     p.add_argument("--start", type=int, default=0)
-    p.add_argument("--stride", type=int, default=1)
+    p.add_argument("--stride", type=int, default=50)
     p.add_argument("--n-graphene", type=int, default=None)
     p.set_defaults(f=cmd_bonds)
     p = sub.add_parser("convert")
